@@ -1,0 +1,6 @@
+{
+  "name": "Nebula Runner 2D",
+  "description": "A feature-rich 2D platformer with physics, patrol AI, collectibles, and multiple levels built with React and HTML5 Canvas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, non-PII global leaderboard record for fastest level completion time.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user ID of the player who set the record."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public pilot display name (non-PII)."
+        },
+        "levelId": {
+          "type": "integer",
+          "description": "Sector/level identifier (1 to 3)."
+        },
+        "bestTimeMs": {
+          "type": "integer",
+          "description": "Fastest completion time in milliseconds."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Mission score achieved during the fastest run."
+        },
+        "isPerfectRun": {
+          "type": "boolean",
+          "description": "Whether the run completed with zero lives lost."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was created or improved."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "levelId",
+        "bestTimeMs",
+        "score",
+        "isPerfectRun",
+        "updatedAt"
+      ]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Private owner-only cloud save for pilot coins, unlocked skins, sector progress, achievements, daily missions, and login streak.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user ID of the progress owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Pilot display name (non-PII)."
+        },
+        "coinBalance": {
+          "type": "integer",
+          "description": "Spendable coin wallet balance."
+        },
+        "unlockedSkinIds": {
+          "type": "array",
+          "description": "List of unlocked pilot skin IDs."
+        },
+        "equippedSkinId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "enum": ["cobalt", "emerald", "crimson", "solar", "phantom", "cyber"],
+          "description": "Currently equipped pilot skin ID."
+        },
+        "unlockedLevelIds": {
+          "type": "array",
+          "description": "List of unlocked sector IDs."
+        },
+        "bestTimes": {
+          "type": "object",
+          "description": "Map of sector ID string keys ('1', '2', '3') to fastest completion time in ms."
+        },
+        "levelBestScores": {
+          "type": "object",
+          "description": "Map of sector ID string keys ('1', '2', '3') to highest sector score."
+        },
+        "levelCompletedCounts": {
+          "type": "object",
+          "description": "Map of sector ID string keys ('1', '2', '3') to completion count."
+        },
+        "perfectLevelIds": {
+          "type": "array",
+          "description": "List of sector IDs cleared without losing a life."
+        },
+        "stats": {
+          "type": "object",
+          "description": "Cumulative career gameplay counters."
+        },
+        "unlockedAchievementIds": {
+          "type": "array",
+          "description": "List of unlocked achievement IDs."
+        },
+        "loginStreak": {
+          "type": "object",
+          "description": "Consecutive-day login streak counters and bonus coin totals."
+        },
+        "dailyDateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Calendar date key (YYYY-MM-DD) for daily mission progress."
+        },
+        "dailyProgress": {
+          "type": "object",
+          "description": "Map of daily mission template keys to current numeric progress."
+        },
+        "earnedBadgeKeys": {
+          "type": "array",
+          "description": "List of daily mission template keys whose unique collector badges were earned."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud save was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent cloud save update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "coinBalance",
+        "unlockedSkinIds",
+        "equippedSkinId",
+        "unlockedLevelIds",
+        "bestTimes",
+        "levelBestScores",
+        "levelCompletedCounts",
+        "perfectLevelIds",
+        "stats",
+        "unlockedAchievementIds",
+        "loginStreak",
+        "dailyDateKey",
+        "dailyProgress",
+        "earnedBadgeKeys",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyPerformer": {
+      "title": "DailyPerformer",
+      "description": "Public non-PII global leaderboard entry tracking total daily missions completed by a pilot.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user ID of the pilot."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public pilot display name (non-PII)."
+        },
+        "totalMissionsCompleted": {
+          "type": "integer",
+          "description": "Cumulative count of daily missions completed."
+        },
+        "badgesEarnedCount": {
+          "type": "integer",
+          "description": "Number of unique daily collector badges earned."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current consecutive daily login streak."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily performer stats were updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "totalMissionsCompleted",
+        "badgesEarnedCount",
+        "currentStreak",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboardEntries/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Stores each player's personal fastest completion time per level for the global leaderboard."
+    },
+    "/userProgress/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Private owner-only cloud save storing player progression, skins, coins, daily missions, and login streaks."
+    },
+    "/dailyPerformers/{userId}": {
+      "schema": {
+        "$ref": "#/entities/DailyPerformer"
+      },
+      "description": "Public non-PII leaderboard ranking players by highest total daily missions completed."
+    }
+  }
+}
